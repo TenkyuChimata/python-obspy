@@ -1,0 +1,41 @@
+--- a/obspy/io/csv/__init__.py
++++ b/obspy/io/csv/__init__.py
+@@ -17,6 +17,10 @@
+ 2012-04-04T14:18:37.000000Z | +39.342,  +41.044 | 4.3  ML
+ 2012-04-04T14:08:46.000000Z | +38.017,  +37.736 | 3.0  ML
+->>> events.write('local_catalog.csv', 'CSV')  # declare 'CSV' as format
+->>> with open('local_catalog.csv') as f: print(f.read())
++>>> from pathlib import Path
++>>> from tempfile import TemporaryDirectory
++>>> with TemporaryDirectory() as directory:
++...     filename = Path(directory) / 'local_catalog.csv'
++...     events.write(filename, 'CSV')
++...     print(filename.read_text())
+ id,time,lat,lon,dep,magtype,mag
+ 20120404_0000041,2012-04-04T14:21:42.30000,41.818000,79.689000,1.000,mb,4.40
+@@ -80,6 +84,8 @@
+ >>> print(len(events[0].picks))
+ 2
+->>> events.write('catalog.csz', 'CSZ')
+->>> events2 = read_events('catalog.csz')
++>>> with TemporaryDirectory() as directory:
++...     filename = Path(directory) / 'catalog.csz'
++...     events.write(filename, 'CSZ')
++...     events2 = read_events(filename)
+ >>> print(events2)  # doctest: +NORMALIZE_WHITESPACE
+ 2 Event(s) in Catalog:
+--- a/obspy/io/csv/core.py
++++ b/obspy/io/csv/core.py
+@@ -273,6 +273,10 @@
+     >>> from obspy import read_events
+     >>> events = read_events()  # get example catalog
+-    >>> events.write('local_catalog.csv', 'CSV')  # declare 'CSV' as format
+-    >>> with open('local_catalog.csv') as f: print(f.read())
++    >>> from pathlib import Path
++    >>> from tempfile import TemporaryDirectory
++    >>> with TemporaryDirectory() as directory:
++    ...     filename = Path(directory) / 'local_catalog.csv'
++    ...     events.write(filename, 'CSV')
++    ...     print(filename.read_text())
+     id,time,lat,lon,dep,magtype,mag
+     20120404_0000041,2012-04-04T14:21:42.30000,41.818000,79.689000,1.000,mb,4.40
